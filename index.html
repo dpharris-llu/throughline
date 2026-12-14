@@ -105,7 +105,7 @@ async function restore(file){
  if(!file)return
  try{
  const data=JSON.parse(await file.text())
- if(!Array.isArray(data)||!data.every(x=>x&&Number.isInteger(x.book)&&books[x.book]&&Object.keys(x).every(k=>k==='book'||Object.hasOwn(fields,k)&&typeof x[k]==='string')))throw Error()
+ if(!Array.isArray(data)||!data.every(x=>x&&Number.isInteger(x.book)&&books[x.book]&&Object.keys(x).every(k=>k==='book'||(Object.hasOwn(fields,k)||k==='sourceRefs')&&typeof x[k]==='string')))throw Error()
  const known=new Set(records.map(x=>JSON.stringify(x)))
  const additions=data.filter(x=>{const signature=JSON.stringify(x);if(known.has(signature))return false;known.add(signature);return true})
  if(confirm('Add '+additions.length+' studies? Existing studies will be kept.')){records.push(...additions);alert(persist());workspace()}
