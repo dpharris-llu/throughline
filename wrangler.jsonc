@@ -3,5 +3,12 @@
   "compatibility_date": "2026-12-13",
   "assets": {
     "directory": "."
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "throughline-db",
+      "database_id": "519db69a-0aa2-453a-a9cc-83af9721d355"
+    }
+  ]
 }
