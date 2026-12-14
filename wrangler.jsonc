@@ -2,7 +2,10 @@
   "name": "throughline",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "d1_databases": [
     {
@@ -10,5 +13,6 @@
       "database_name": "throughline-db",
       "database_id": "519db69a-0aa2-453a-a9cc-83af9721d355"
     }
-  ]
+  ],
+  "main": "worker.js"
 }
