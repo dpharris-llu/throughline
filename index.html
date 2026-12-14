@@ -172,7 +172,7 @@ function renderScholarSaved(){
    if(x.passage){const p=document.createElement('p');p.textContent='Related Scripture: '+x.passage;detail.append(p)}
    if(x.notes){const p=document.createElement('p');p.textContent='Research notes: '+x.notes;detail.append(p)}
    const linked=records.filter(study=>linkedSourceKeys(study).includes(sourceKey(x)));if(linked.length){const p=document.createElement('p');p.textContent='Used in: '+linked.map(a=>a.title||books[a.book]).join(', ');detail.append(p)}
-   if(x.url&&/^https?:\\/\\//i.test(x.url)){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Open original source';detail.append(a)}
+   if(x.url&&/^https?:/i.test(x.url)){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Open original source';detail.append(a)}
    if(!detail.childNodes.length){const p=document.createElement('p');p.textContent='No research notes yet. Use the pencil to add them.';detail.append(p)}
    d.append(detail);list.append(d)
   }
